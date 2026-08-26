@@ -4,7 +4,9 @@ import { usePathname } from 'next/navigation'
 import type { SellerProfile } from '@/data/seller'
 import { useSellerAuth } from './SellerAuthContext'
 
-const navItems = [
+type NavItem = { href: string; label: string; icon: React.ReactNode; badge?: string }
+
+const navItems: NavItem[] = [
   {
     href: '/seller',
     label: 'Dashboard',
@@ -20,6 +22,16 @@ const navItems = [
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+      </svg>
+    ),
+  },
+  {
+    href: '/seller/trendy',
+    label: 'Trendy rynkowe',
+    badge: 'Nowość',
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
       </svg>
     ),
   },
@@ -78,7 +90,14 @@ export default function SellerSidebar({ seller }: { seller: SellerProfile }) {
               }`}
             >
               {item.icon}
-              {item.label}
+              <span className="flex items-center gap-2">
+                {item.label}
+                {item.badge && (
+                  <span className="text-[10px] font-bold tracking-wide uppercase bg-green-500 text-white px-1.5 py-0.5 rounded">
+                    {item.badge}
+                  </span>
+                )}
+              </span>
             </Link>
           )
         })}
