@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { usePostHog } from 'posthog-js/react'
 import { Sparkline, MonthlyBarChart } from '@/components/seller/TrendCharts'
 import TrendsPaywallModal from '@/components/seller/TrendsPaywallModal'
+import { useMarketTrendsAccess } from '@/components/seller/useMarketTrendsAccess'
 import {
   trendCategories,
   top10ByCategory,
@@ -26,6 +27,7 @@ function LockIcon({ className }: { className?: string }) {
 
 export default function TrendsPage() {
   const posthog = usePostHog()
+  const { loading: flagLoading, hasAccess } = useMarketTrendsAccess()
   const [activeTab, setActiveTab] = useState<Tab>('top10')
   const [category] = useState(trendCategories[0].slug)
   const [query, setQuery] = useState('')
@@ -46,6 +48,26 @@ export default function TrendsPage() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     setSubmittedQuery(query)
+  }
+
+  // Blank while the market-trends flag is still loading, to avoid flashing
+  // the blocked screen for test-group sellers.
+  if (flagLoading) {
+    return <div className="py-24" />
+  }
+
+  if (!hasAccess) {
+    return (
+      <div className="max-w-md mx-auto text-center py-20">
+        <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-6">
+          <LockIcon className="w-6 h-6 text-gray-500" />
+        </div>
+        <h1 className="text-2xl font-black tracking-tight mb-2">Trendy rynkowe</h1>
+        <p className="text-sm text-gray-500 leading-relaxed">
+          Ta funkcja nie jest jeszcze dostępna na Twoim koncie.
+        </p>
+      </div>
+    )
   }
 
   return (
