@@ -5,6 +5,7 @@ import { categories } from '@/data/products'
 import { currentSeller, type SellerProduct } from '@/data/seller'
 import { getPromotionEndsAt, isPromotionActive } from '@/lib/promotedSlots'
 import PromoteCtaButton from '@/components/seller/PromoteCtaButton'
+import PromotedListingsGate from '@/components/seller/PromotedListingsGate'
 import { useSellerProducts } from '@/components/seller/SellerProductsContext'
 
 type StatusFilter = 'all' | SellerProduct['status']
@@ -162,20 +163,22 @@ export default function ListingsPage() {
       </div>
 
       {/* Promoted Listings CTA — deliberately its own block, not buried in the table */}
-      <div className="bg-black text-white rounded p-6 mb-6 flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <p className="text-lg font-black tracking-tight">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
-          <p className="text-sm text-gray-300 mt-1">
-            Promowane oferty pojawiają się wyżej w wynikach kategorii i na stronie głównej.
-          </p>
-          <p className="text-xs text-gray-400 mt-2">
-            Flat fee za konkretną pozycję (1–5) i czas trwania (7 lub 30 dni) — nie CPC ani prowizja.
-          </p>
+      <PromotedListingsGate>
+        <div className="bg-black text-white rounded p-6 mb-6 flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <p className="text-lg font-black tracking-tight">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
+            <p className="text-sm text-gray-300 mt-1">
+              Promowane oferty pojawiają się wyżej w wynikach kategorii i na stronie głównej.
+            </p>
+            <p className="text-xs text-gray-400 mt-2">
+              Flat fee za konkretną pozycję (1–5) i czas trwania (7 lub 30 dni) — nie CPC ani prowizja.
+            </p>
+          </div>
+          <PromoteCtaButton className="bg-white text-black font-bold text-sm tracking-widest px-6 py-3 hover:bg-gray-200 transition-colors shrink-0">
+            PROMUJ PRODUKT
+          </PromoteCtaButton>
         </div>
-        <PromoteCtaButton className="bg-white text-black font-bold text-sm tracking-widest px-6 py-3 hover:bg-gray-200 transition-colors shrink-0">
-          PROMUJ PRODUKT
-        </PromoteCtaButton>
-      </div>
+      </PromotedListingsGate>
 
       {/* Table */}
       {filtered.length > 0 ? (

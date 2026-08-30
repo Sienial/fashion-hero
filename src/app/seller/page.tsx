@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import PromoteCtaButton from '@/components/seller/PromoteCtaButton'
+import PromotedListingsGate from '@/components/seller/PromotedListingsGate'
 import { currentSeller, dashboardKpis, recentOrders, sellerProducts } from '@/data/seller'
 
 const statusStyles: Record<string, string> = {
@@ -81,15 +82,17 @@ export default function SellerDashboardPage() {
         />
 
         {/* Promoted Listings CTA — same row as the KPIs, so it reads as part of the results */}
-        <div className="col-span-2 md:col-span-1 bg-black text-white rounded p-5 flex flex-col justify-between">
-          <div>
-            <p className="text-xs font-bold tracking-widest text-gray-300 uppercase mb-2">Promowane oferty</p>
-            <p className="text-sm font-semibold leading-snug">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
+        <PromotedListingsGate>
+          <div className="col-span-2 md:col-span-1 bg-black text-white rounded p-5 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-bold tracking-widest text-gray-300 uppercase mb-2">Promowane oferty</p>
+              <p className="text-sm font-semibold leading-snug">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
+            </div>
+            <PromoteCtaButton className="mt-4 block w-full text-center bg-white text-black text-xs font-bold tracking-widest px-3 py-2 hover:bg-gray-200 transition-colors">
+              PROMUJ PRODUKTY
+            </PromoteCtaButton>
           </div>
-          <PromoteCtaButton className="mt-4 block w-full text-center bg-white text-black text-xs font-bold tracking-widest px-3 py-2 hover:bg-gray-200 transition-colors">
-            PROMUJ PRODUKTY
-          </PromoteCtaButton>
-        </div>
+        </PromotedListingsGate>
       </div>
 
       {/* Alerts */}

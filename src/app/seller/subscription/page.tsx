@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import PromoteCtaButton from '@/components/seller/PromoteCtaButton'
+import PromotedListingsGate from '@/components/seller/PromotedListingsGate'
 import { billingHistory, currentSeller, planDetails, planFeatures, type SellerPlan } from '@/data/seller'
 
 function FeatureValue({ value }: { value: boolean | string }) {
@@ -108,17 +109,19 @@ export default function SubscriptionPage() {
       </div>
 
       {/* Promoted Listings CTA */}
-      <div className="bg-black text-white rounded p-6 mb-12 flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <p className="text-lg font-black tracking-tight">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
-          <p className="text-sm text-gray-300 mt-1">
-            Plan Pro odblokowuje promowane oferty — wyższe miejsca w wynikach i na stronie głównej, za opłatą flat fee.
-          </p>
+      <PromotedListingsGate>
+        <div className="bg-black text-white rounded p-6 mb-12 flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <p className="text-lg font-black tracking-tight">Zwiększ sprzedaż dzięki lepszemu pozycjonowaniu</p>
+            <p className="text-sm text-gray-300 mt-1">
+              Plan Pro odblokowuje promowane oferty — wyższe miejsca w wynikach i na stronie głównej, za opłatą flat fee.
+            </p>
+          </div>
+          <PromoteCtaButton className="bg-white text-black font-bold text-sm tracking-widest px-6 py-3 hover:bg-gray-200 transition-colors shrink-0 text-center">
+            ZWIĘKSZAJ SWOJĄ SPRZEDAŻ Z FASHIONHERO
+          </PromoteCtaButton>
         </div>
-        <PromoteCtaButton className="bg-white text-black font-bold text-sm tracking-widest px-6 py-3 hover:bg-gray-200 transition-colors shrink-0 text-center">
-          ZWIĘKSZAJ SWOJĄ SPRZEDAŻ Z FASHIONHERO
-        </PromoteCtaButton>
-      </div>
+      </PromotedListingsGate>
 
       {/* Feature comparison */}
       <section className="mb-12">

@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { SellerProfile } from '@/data/seller'
 import { useSellerAuth } from './SellerAuthContext'
-import { useMarketTrendsAccess } from './useMarketTrendsAccess'
 
 type NavItem = { href: string; label: string; icon: React.ReactNode; badge?: string }
 
@@ -50,11 +49,6 @@ const navItems: NavItem[] = [
 export default function SellerSidebar({ seller }: { seller: SellerProfile }) {
   const pathname = usePathname()
   const { logout } = useSellerAuth()
-  const { hasAccess: hasMarketTrendsAccess } = useMarketTrendsAccess()
-
-  // Hidden until the market-trends flag resolves to "test" — control-group
-  // sellers (and the brief pre-flag-load window) never see this nav item.
-  const visibleNavItems = navItems.filter((item) => item.href !== '/seller/trendy' || hasMarketTrendsAccess)
 
   return (
     <aside className="w-full md:w-64 shrink-0">
@@ -85,7 +79,7 @@ export default function SellerSidebar({ seller }: { seller: SellerProfile }) {
 
       {/* Nav */}
       <nav className="space-y-1">
-        {visibleNavItems.map((item) => {
+        {navItems.map((item) => {
           const active = pathname === item.href
           return (
             <Link
